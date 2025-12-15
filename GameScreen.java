@@ -9,6 +9,8 @@ class GameScreen extends Screen {
     /* ゲームの状態管理 */
     private boolean isGameOver = false;
     private boolean isGameClear = false;
+    private double timeLeft;
+    private static final double TIME_LIMIT = 200.0;
 
     /* ゲーム内のオブジェクト */
     private TileMap map;
@@ -16,27 +18,6 @@ class GameScreen extends Screen {
     private Goal goal;
     private ArrayList<Enemy> enemies;
     private ArrayList<Item> items;
-
-    /* マップデータ */
-    private String[] map_str = new String[] {
-            "#                                       ",
-            "#                                       ",
-            "#                                       ",
-            "#                                       ",
-            "#                                       ",
-            "#                                       ",
-            "#                                       ",
-            "#                                       ",
-            "#                 E     E               ",
-            "#                                       ",
-            "#                                       ",
-            "#                                       ",
-            "#           ??               G          ",
-            "#                                       ",
-            "#                                       ",
-            "# # P  #   E    E                       ",
-            "################################  ######"
-    };
 
     public GameScreen(int width, int height, ScreenSwitcher switcher) {
         super(width, height, switcher);
@@ -46,19 +27,25 @@ class GameScreen extends Screen {
     // 初期化
     private void initGame() {
         // width/height は親クラスのフィールドを使用
-        map = new TileMap(map_str);
+        map = switcher.getTileMap();
         player = new Player(map.getPlayerStartX(), map.getPlayerStartY());
         goal = new Goal(map.getGoalX(), map.getGoalY());
-        enemies = map.getEnemies();
-        items = map.getItems();
+        enemies = new ArrayList<>(map.getEnemies());
+        items = new ArrayList<>(map.getItems());
         isGameOver = false;
         isGameClear = false;
+        timeLeft = TIME_LIMIT;
     }
 
     @Override
     public void update() {
         if (!isGameOver && !isGameClear) {
-            player.update(map);
+            timeLeft -= 1.0 / 60.0;
+            if (timeLeft <= 0) {
+                timeLeft = 0;
+                isGameOver = true;
+            }
+            player.update(map, items);
             for (Enemy enemy : enemies) {
                 enemy.update(map);
             }
@@ -93,6 +80,11 @@ class GameScreen extends Screen {
         for (Item item : items) {
             item.render(gc, scrollX);
         }
+
+        /* UI描画 */
+        gc.setFill(Color.WHITE);
+        gc.setFont(Font.font("Arial", FontWeight.BOLD, 20));
+        gc.fillText("TIME: " + (int) timeLeft, 20, 30);
 
         /* ゲーム終了時/ゲームクリア時 */
         if (isGameOver) {

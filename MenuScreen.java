@@ -35,9 +35,14 @@ class MenuScreen extends Screen {
 
     @Override
     public void handleKeyPressed(KeyCode code) {
-        if (code == KeyCode.ENTER) {
-            // ゲーム画面へ切り替え
-            switcher.changeScreen(new GameScreen(width, height, switcher));
+        switch (code) {
+            case ENTER:
+                switcher.changeScreen(new GameScreen(width, height, switcher));
+                break;
+            case S:
+                switcher.changeScreen(new MakingScreen(width, height, switcher));
+            default:
+                break;
         }
     }
 

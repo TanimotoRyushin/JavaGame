@@ -17,7 +17,7 @@ public class TileMap {
     public TileMap(String[] mapStr) {
         rows = mapStr.length;
         cols = mapStr[0].length();
-        tileSize = 35;
+        tileSize = 30;
         map = new int[rows][cols];
 
         for (int r = 0; r < rows; r++) {
@@ -52,6 +52,7 @@ public class TileMap {
         }
     }
 
+    /* コースの描画 */
     public void render(GraphicsContext gc, double cameraX) {
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
@@ -77,19 +78,6 @@ public class TileMap {
                     default:
                         break;
                 }
-
-                // if (t == Tile.GROUND) {
-                // gc.setFill(Color.BROWN);
-                // gc.fillRect(drawX, r * tileSize, tileSize, tileSize);
-                // }
-                // if (t == Tile.BLOCK) {
-                // gc.setFill(Color.GOLD);
-                // gc.fillRect(drawX, r * tileSize, tileSize, tileSize);
-                // }
-                // if (t == Tile.USED) {
-                // gc.setFill(Color.BROWN);
-                // gc.fillRect(drawX, r * tileSize, tileSize, tileSize);
-                // }
             }
         }
     }
@@ -112,7 +100,7 @@ public class TileMap {
         return t == Tile.GROUND || t == Tile.BLOCK || t == Tile.USED;
     }
 
-    public void hitBlock(double x, double y) {
+    public void hitBlock(double x, double y, ArrayList<Item> gameItems) {
         int tx = (int) (x / tileSize);
         int ty = (int) (y / tileSize);
 
@@ -120,7 +108,7 @@ public class TileMap {
             if (map[ty][tx] == Tile.BLOCK) {
                 map[ty][tx] = Tile.USED;
                 // ブロックの上にアイテムを出現させる
-                items.add(new Item(tx * tileSize, (ty - 1) * tileSize));
+                gameItems.add(new Item(tx * tileSize, (ty - 1) * tileSize));
             }
         }
     }
@@ -156,5 +144,11 @@ public class TileMap {
 
     public int getCols() {
         return cols;
+    }
+
+    public void setTile(int col, int row, int tileType) {
+        if (col >= 0 && col < cols && row >= 0 && row < rows) {
+            map[row][col] = tileType;
+        }
     }
 }

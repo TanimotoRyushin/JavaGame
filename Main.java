@@ -13,6 +13,9 @@ public class Main extends Application implements ScreenSwitcher {
 
     private Screen currentScreen;
     private GraphicsContext gc;
+    private String[] map_str = mapMaker(40, 20, 20, 10, 3);
+
+    private TileMap map = new TileMap(map_str);
 
     @Override
     public void start(Stage st) throws Exception {
@@ -33,6 +36,10 @@ public class Main extends Application implements ScreenSwitcher {
         scene.setOnKeyReleased(e -> {
             if (currentScreen != null)
                 currentScreen.handleKeyReleased(e.getCode());
+        });
+        scene.setOnMousePressed(e -> {
+            if (currentScreen != null)
+                currentScreen.handleMousePressed(e.getX(), e.getY());
         });
 
         // ゲームループ
@@ -62,6 +69,68 @@ public class Main extends Application implements ScreenSwitcher {
     @Override
     public void changeScreen(Screen newScreen) {
         this.currentScreen = newScreen;
+    }
+
+    @Override
+    public TileMap getTileMap() {
+        return map;
+    }
+
+    private String[] mapMaker(int width, int height, int numOfBlocks, int numOfEnemies, int numOfItems) {
+        char[][] grid = new char[height][width];
+
+        // 1. 全体を空白で初期化
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                grid[y][x] = ' ';
+            }
+        }
+
+        // 2. 地面を作成
+        for (int x = 0; x < 3; x++) {
+            grid[height - 1][x] = '#';
+        }
+
+        // 3. プレイヤーとゴールの配置
+        grid[height - 2][1] = 'P';
+        grid[2][width - 2] = 'G';
+
+        // 4. ブロックの配置
+        while (numOfBlocks > 0) {
+            int x = (int) (Math.random() * (width - 2)) + 1;
+            int y = (int) (Math.random() * (height - 3)) + 1;
+            if (grid[y][x] == ' ') {
+                grid[y][x] = '#';
+                numOfBlocks--;
+            }
+        }
+
+        // 5. 敵の配置 (地面の上に配置)
+        while (numOfEnemies > 0) {
+            int x = (int) (Math.random() * (width - 2)) + 1;
+            int y = (int) (Math.random() * (height - 3)) + 1;
+            if (grid[y][x] == ' ' && grid[y + 1][x] == '#') {
+                grid[y][x] = 'E';
+                numOfEnemies--;
+            }
+        }
+
+        // 6. アイテムの配置 (空中に配置)
+        while (numOfItems > 0) {
+            int x = (int) (Math.random() * (width - 2)) + 1;
+            int y = (int) (Math.random() * (height - 4)) + 2;
+            if (grid[y][x] == ' ' && grid[y + 1][x] != '#') {
+                grid[y][x] = '?';
+                numOfItems--;
+            }
+        }
+
+        // char[][] を String[] に変換
+        String[] result = new String[height];
+        for (int y = 0; y < height; y++) {
+            result[y] = new String(grid[y]);
+        }
+        return result;
     }
 
     public static void main(String[] args) {

@@ -3,6 +3,8 @@ import javafx.scene.input.KeyCode;
 
 interface ScreenSwitcher {
     void changeScreen(Screen newScreen);
+
+    TileMap getTileMap();
 }
 
 // 共通の画面基底クラス
@@ -23,4 +25,7 @@ abstract class Screen {
     public abstract void handleKeyPressed(KeyCode code);
 
     public abstract void handleKeyReleased(KeyCode code);
+
+    public void handleMousePressed(double x, double y) {
+    }
 }

@@ -1,5 +1,6 @@
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+import java.util.ArrayList;
 
 public class Player {
     private double x, y;
@@ -9,7 +10,7 @@ public class Player {
 
     private static final double GRAVITY = 0.4;
     private static final double SPEED = 4.0;
-    private static final double JUMP = -9;
+    private static final double JUMP = -13;
     private static final int SIZE = 30;
 
     public Player(double x, double y) {
@@ -17,7 +18,7 @@ public class Player {
         this.y = y;
     }
 
-    public void update(TileMap map) {
+    public void update(TileMap map, ArrayList<Item> items) {
         vy += GRAVITY;
         x += vx;
         if (map.isWall(x, y) || map.isWall(x + SIZE, y)) {
@@ -31,11 +32,11 @@ public class Player {
             // 頭上の判定（左上と右上）
             boolean hit = false;
             if (map.isGround(x, y)) {
-                map.hitBlock(x, y);
+                map.hitBlock(x, y, items);
                 hit = true;
             }
             if (map.isGround(x + SIZE - 0.01, y)) {
-                map.hitBlock(x + SIZE - 0.01, y);
+                map.hitBlock(x + SIZE - 0.01, y, items);
                 hit = true;
             }
             if (hit) {
@@ -45,7 +46,7 @@ public class Player {
                 onGround = false;
             }
         } else {
-            if (map.isGround(x, y + SIZE)) {
+            if (map.isGround(x, y + SIZE) || map.isGround(x + SIZE, y + SIZE)) {
                 y = (int) ((y + SIZE) / map.getTileSize()) * map.getTileSize() - SIZE;
                 vy = 0;
                 onGround = true;
