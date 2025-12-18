@@ -16,6 +16,7 @@ public class Main extends Application implements ScreenSwitcher {
     private String[] map_str = mapMaker(40, 20, 20, 10, 3);
 
     private TileMap map = new TileMap(map_str);
+    private ScoreManager scoreManager = new ScoreManager();
 
     @Override
     public void start(Stage st) throws Exception {
@@ -55,6 +56,11 @@ public class Main extends Application implements ScreenSwitcher {
 
                     // 3. 描画更新
                     currentScreen.render(gc);
+
+                    // スコア表示 (ゲーム画面の場合のみ)
+                    if (currentScreen instanceof GameScreen) {
+                        scoreManager.render(gc);
+                    }
                 }
             }
         };
@@ -74,6 +80,11 @@ public class Main extends Application implements ScreenSwitcher {
     @Override
     public TileMap getTileMap() {
         return map;
+    }
+
+    @Override
+    public ScoreManager getScoreManager() {
+        return scoreManager;
     }
 
     private String[] mapMaker(int width, int height, int numOfBlocks, int numOfEnemies, int numOfItems) {
@@ -125,7 +136,6 @@ public class Main extends Application implements ScreenSwitcher {
             }
         }
 
-        // char[][] を String[] に変換
         String[] result = new String[height];
         for (int y = 0; y < height; y++) {
             result[y] = new String(grid[y]);

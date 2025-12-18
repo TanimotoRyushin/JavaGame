@@ -94,8 +94,15 @@ public class TileMap {
     public boolean isWall(double x, double y) {
         int tx = (int) (x / tileSize);
         int ty = (int) (y / tileSize);
-        if (tx < 0 || tx >= cols || ty < 0 || ty >= rows)
+        if (tx < 0 || tx >= cols)
             return true;
+
+        if (ty < 0)
+            return false;
+
+        if (ty >= rows)
+            return true;
+
         int t = map[ty][tx];
         return t == Tile.GROUND || t == Tile.BLOCK || t == Tile.USED;
     }

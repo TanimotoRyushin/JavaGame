@@ -5,6 +5,8 @@ interface ScreenSwitcher {
     void changeScreen(Screen newScreen);
 
     TileMap getTileMap();
+
+    ScoreManager getScoreManager();
 }
 
 // 共通の画面基底クラス

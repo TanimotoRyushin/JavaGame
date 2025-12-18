@@ -11,6 +11,8 @@ class GameScreen extends Screen {
     private boolean isGameClear = false;
     private double timeLeft;
     private static final double TIME_LIMIT = 200.0;
+    private static final int scorePerItem = 100;
+    private static final int scorePerEnemy = 500;
 
     /* ゲーム内のオブジェクト */
     private TileMap map;
@@ -35,6 +37,7 @@ class GameScreen extends Screen {
         isGameOver = false;
         isGameClear = false;
         timeLeft = TIME_LIMIT;
+        switcher.getScoreManager().reset();
     }
 
     @Override
@@ -154,6 +157,7 @@ class GameScreen extends Screen {
                 if (player.getVy() > 0 && player.getY() + Player.getSize() < e.getY() + Enemy.getSize() * 1) {
                     enemies.remove(i);
                     player.bounce();
+                    switcher.getScoreManager().addScore(scorePerEnemy);
                 } else {
                     isGameOver = true;
                     break;
@@ -168,6 +172,7 @@ class GameScreen extends Screen {
                     item.getX(), item.getY(), Item.getSize(), Item.getSize())) {
                 items.remove(i);
                 System.out.println("Item Get!");
+                switcher.getScoreManager().addScore(scorePerItem);
             }
         }
 
