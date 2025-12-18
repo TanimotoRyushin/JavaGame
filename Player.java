@@ -41,13 +41,13 @@ public class Player {
             }
             if (hit) {
                 vy = 0;
-                y = (int) (y / map.getTileSize() + 1) * map.getTileSize();
+                y = (Math.floor(y / map.getTileSize()) + 1) * map.getTileSize();
             } else {
                 onGround = false;
             }
         } else {
             if (map.isGround(x, y + SIZE) || map.isGround(x + SIZE, y + SIZE)) {
-                y = (int) ((y + SIZE) / map.getTileSize()) * map.getTileSize() - SIZE;
+                y = Math.floor((y + SIZE) / map.getTileSize()) * map.getTileSize() - SIZE;
                 vy = 0;
                 onGround = true;
             } else {
@@ -59,6 +59,7 @@ public class Player {
     public void render(GraphicsContext gc, double cameraX) {
         gc.setFill(Color.BLUE);
         gc.fillRect(x - cameraX, y, SIZE, SIZE);
+        System.out.println(cameraX);
     }
 
     public double getX() {

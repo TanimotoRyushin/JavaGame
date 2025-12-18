@@ -13,7 +13,7 @@ public class Main extends Application implements ScreenSwitcher {
 
     private Screen currentScreen;
     private GraphicsContext gc;
-    private String[] map_str = mapMaker(40, 20, 20, 10, 3);
+    private String[] map_str = mapMaker(40, 20, 50, 10, 3);
 
     private TileMap map = new TileMap(map_str);
     private ScoreManager scoreManager = new ScoreManager();
@@ -93,12 +93,15 @@ public class Main extends Application implements ScreenSwitcher {
         // 1. 全体を空白で初期化
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
-                grid[y][x] = ' ';
+                if (x == 0)
+                    grid[y][x] = '#';
+                else
+                    grid[y][x] = ' ';
             }
         }
 
         // 2. 地面を作成
-        for (int x = 0; x < 3; x++) {
+        for (int x = 1; x < 4; x++) {
             grid[height - 1][x] = '#';
         }
 

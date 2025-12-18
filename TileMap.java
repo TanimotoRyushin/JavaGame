@@ -6,6 +6,7 @@ public class TileMap {
     private int rows;
     private int cols;
     private int[][] map;
+    private int[][] initMap;
     private static double tileSize;
 
     private ArrayList<Enemy> enemies = new ArrayList<>();
@@ -50,6 +51,26 @@ public class TileMap {
                 }
             }
         }
+        // マップの初期状態を保存
+        initMap = new int[rows][cols];
+        for (int i = 0; i < rows; i++) {
+            initMap[i] = map[i].clone();
+        }
+    }
+
+    public void resetMap() {
+        for (int i = 0; i < rows; i++) {
+            map[i] = initMap[i].clone();
+        }
+        enemies.clear();
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                if (map[r][c] == Tile.ENEMY) {
+                    enemies.add(new Enemy(c * tileSize, r * tileSize));
+                }
+            }
+        }
+        items.clear();
     }
 
     /* コースの描画 */

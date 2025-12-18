@@ -29,7 +29,7 @@ public class Item {
         if (isLanded) {
             vy = 0;
             // 地面にめり込まないように補正
-            y = (int) ((y + SIZE) / map.getTileSize()) * map.getTileSize() - SIZE;
+            y = ((int) ((y + SIZE) / map.getTileSize())) * map.getTileSize() - SIZE;
         } else {
             vy = GRAVITY;
         }

@@ -25,6 +25,7 @@ class MakingScreen extends Screen {
         goal = new Goal(map.getGoalX(), map.getGoalY());
         enemies = map.getEnemies();
         items = map.getItems();
+        cameraX = map.getTileSize();
     }
 
     @Override

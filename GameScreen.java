@@ -29,7 +29,10 @@ class GameScreen extends Screen {
     // 初期化
     private void initGame() {
         // width/height は親クラスのフィールドを使用
-        map = switcher.getTileMap();
+        if (map == null) {
+            map = switcher.getTileMap();
+        }
+        map.resetMap();
         player = new Player(map.getPlayerStartX(), map.getPlayerStartY());
         goal = new Goal(map.getGoalX(), map.getGoalY());
         enemies = new ArrayList<>(map.getEnemies());
@@ -67,7 +70,7 @@ class GameScreen extends Screen {
 
         /* カメラの移動制限 */
         scrollX = Math.max(scrollX, 0);
-        scrollX = Math.min(scrollX, mapWidth - width);
+        scrollX = Math.min(scrollX, mapWidth - width) + map.getTileSize();
 
         /* 背景描画 */
         gc.setFill(Color.SKYBLUE);
@@ -118,6 +121,8 @@ class GameScreen extends Screen {
         switch (code) {
             case A:
                 player.moveLeft();
+                System.out.println("player index:" + (int) (player.getX() / map.getTileSize()));
+                System.out.println("player pixel:" + player.getX());
                 break;
             case D:
                 player.moveRight();

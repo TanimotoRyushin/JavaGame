@@ -1,14 +1,6 @@
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
 
-interface ScreenSwitcher {
-    void changeScreen(Screen newScreen);
-
-    TileMap getTileMap();
-
-    ScoreManager getScoreManager();
-}
-
 // 共通の画面基底クラス
 abstract class Screen {
     protected int width, height;
