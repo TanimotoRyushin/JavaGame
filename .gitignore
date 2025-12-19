@@ -1,4 +1,18 @@
+# Compiled class files
 *.class
+
+# IDE output directories
 bin/
 out/
+
+# IDE settings (VS Code, IntelliJ, Eclipse)
 .vscode/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# OS system files
+.DS_Store
+Thumbs.db

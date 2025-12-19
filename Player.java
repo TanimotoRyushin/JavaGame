@@ -11,7 +11,7 @@ public class Player {
     private static final double GRAVITY = 0.4;
     private static final double SPEED = 4.0;
     private static final double JUMP = -13;
-    private static final int SIZE = 30;
+    private static final int SIZE = 25;
 
     public Player(double x, double y) {
         this.x = x;

@@ -66,7 +66,7 @@ public class Main extends Application implements ScreenSwitcher {
         };
         timer.start();
 
-        st.setTitle("Mario Scroll Refactored");
+        st.setTitle("Game Start");
         st.setScene(scene);
         st.show();
     }
