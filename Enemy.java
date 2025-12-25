@@ -1,6 +1,9 @@
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
+/**
+ * 敵キャラクターを表すクラス。
+ */
 public class Enemy {
     private double x, y;
     private double vx = 1.5;
@@ -8,11 +11,22 @@ public class Enemy {
     private static final int SIZE = 30;
     private static final double GRAVITY = 2;
 
+    /**
+     * 敵キャラクターを生成します。
+     * 
+     * @param x 初期X座標
+     * @param y 初期Y座標
+     */
     public Enemy(double x, double y) {
         this.x = x;
         this.y = y;
     }
 
+    /**
+     * 敵の状態を更新します。
+     * 
+     * @param map タイルマップ
+     */
     public void update(TileMap map) {
         // 横移動
         x += vx;
@@ -46,6 +60,12 @@ public class Enemy {
         }
     }
 
+    /**
+     * 敵を描画します。
+     * 
+     * @param gc      GraphicsContext
+     * @param cameraX カメラのX座標
+     */
     public void render(GraphicsContext gc, double cameraX) {
         gc.setFill(Color.RED);
         gc.fillOval(x - cameraX, y, SIZE, SIZE);

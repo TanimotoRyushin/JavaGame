@@ -2,6 +2,9 @@ import java.util.ArrayList;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
+/**
+ * ゲームのマップ情報を管理するクラス。
+ */
 public class TileMap {
     private int rows;
     private int cols;
@@ -15,6 +18,11 @@ public class TileMap {
     private double playerStartY;
     private double goalX, goalY;
 
+    /**
+     * 文字列配列からマップを生成します。
+     * 
+     * @param mapStr マップを表す文字列配列
+     */
     public TileMap(String[] mapStr) {
         rows = mapStr.length;
         cols = mapStr[0].length();
@@ -58,6 +66,9 @@ public class TileMap {
         }
     }
 
+    /**
+     * マップの状態を初期状態にリセットします。
+     */
     public void resetMap() {
         for (int i = 0; i < rows; i++) {
             map[i] = initMap[i].clone();
@@ -73,7 +84,12 @@ public class TileMap {
         items.clear();
     }
 
-    /* コースの描画 */
+    /**
+     * コースを描画します。
+     * 
+     * @param gc      GraphicsContext
+     * @param cameraX カメラのX座標
+     */
     public void render(GraphicsContext gc, double cameraX) {
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
@@ -103,6 +119,13 @@ public class TileMap {
         }
     }
 
+    /**
+     * 指定された座標が地面かどうかを判定します。
+     * 
+     * @param x X座標
+     * @param y Y座標
+     * @return 地面であればtrue
+     */
     public boolean isGround(double x, double y) {
         int tx = (int) (x / tileSize);
         int ty = (int) (y / tileSize);
@@ -112,6 +135,13 @@ public class TileMap {
         return t == Tile.GROUND || t == Tile.BLOCK || t == Tile.USED;
     }
 
+    /**
+     * 指定された座標が壁（通行不可）かどうかを判定します。
+     * 
+     * @param x X座標
+     * @param y Y座標
+     * @return 壁であればtrue
+     */
     public boolean isWall(double x, double y) {
         int tx = (int) (x / tileSize);
         int ty = (int) (y / tileSize);
@@ -128,6 +158,13 @@ public class TileMap {
         return t == Tile.GROUND || t == Tile.BLOCK || t == Tile.USED;
     }
 
+    /**
+     * ブロックを叩いた時の処理を行います。
+     * 
+     * @param x         X座標
+     * @param y         Y座標
+     * @param gameItems ゲーム内のアイテムリスト
+     */
     public void hitBlock(double x, double y, ArrayList<Item> gameItems) {
         int tx = (int) (x / tileSize);
         int ty = (int) (y / tileSize);

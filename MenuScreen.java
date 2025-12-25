@@ -4,8 +4,18 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.input.KeyCode;
 
+/**
+ * メニュー画面クラス。
+ */
 class MenuScreen extends Screen {
 
+    /**
+     * メニュー画面を生成します。
+     * 
+     * @param width    画面幅
+     * @param height   画面高さ
+     * @param switcher 画面切り替え用インターフェース
+     */
     public MenuScreen(int width, int height, ScreenSwitcher switcher) {
         super(width, height, switcher);
     }

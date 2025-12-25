@@ -1,6 +1,9 @@
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
+/**
+ * ゲーム内のアイテムを表すクラス。
+ */
 public class Item {
     private double x, y;
     private double vx = 2.0;
@@ -8,11 +11,22 @@ public class Item {
     private static final int SIZE = 30;
     private static final double GRAVITY = 2;
 
+    /**
+     * アイテムを生成します。
+     * 
+     * @param x 初期X座標
+     * @param y 初期Y座標
+     */
     public Item(double x, double y) {
         this.x = x;
         this.y = y;
     }
 
+    /**
+     * アイテムの状態を更新します。
+     * 
+     * @param map タイルマップ
+     */
     public void update(TileMap map) {
         // 横移動
         x += vx;
@@ -35,6 +49,12 @@ public class Item {
         }
     }
 
+    /**
+     * アイテムを描画します。
+     * 
+     * @param gc      GraphicsContext
+     * @param cameraX カメラのX座標
+     */
     public void render(GraphicsContext gc, double cameraX) {
         gc.setFill(Color.ORANGE);
         gc.fillRect(x - cameraX, y, SIZE, SIZE);

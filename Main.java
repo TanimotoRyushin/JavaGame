@@ -7,6 +7,9 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.animation.AnimationTimer;
 
+/**
+ * ゲームのメインクラス。アプリケーションのエントリーポイントです。
+ */
 public class Main extends Application implements ScreenSwitcher {
     private static final int SCENE_WIDTH = 800;
     private static final int SCENE_HEIGHT = 600;
@@ -87,6 +90,16 @@ public class Main extends Application implements ScreenSwitcher {
         return scoreManager;
     }
 
+    /**
+     * ランダムなマップを生成します。
+     * 
+     * @param width        マップの幅（タイル数）
+     * @param height       マップの高さ（タイル数）
+     * @param numOfBlocks  ブロックの数
+     * @param numOfEnemies 敵の数
+     * @param numOfItems   アイテムの数
+     * @return マップを表す文字列配列
+     */
     private String[] mapMaker(int width, int height, int numOfBlocks, int numOfEnemies, int numOfItems) {
         char[][] grid = new char[height][width];
 

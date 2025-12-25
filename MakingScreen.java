@@ -3,8 +3,11 @@ import javafx.scene.paint.Color;
 import javafx.scene.input.KeyCode;
 import java.util.ArrayList;
 
+/**
+ * マップ作成画面クラス。
+ */
 class MakingScreen extends Screen {
-    /* ゲーム内のオブジェクト */
+    /** ゲーム内のオブジェクト: マップ */
     private TileMap map;
     private Player player;
     private Goal goal;
@@ -12,12 +15,21 @@ class MakingScreen extends Screen {
     private ArrayList<Item> items;
     private double cameraX = 0;
 
+    /**
+     * マップ作成画面を生成します。
+     * 
+     * @param width    画面幅
+     * @param height   画面高さ
+     * @param switcher 画面切り替え用インターフェース
+     */
     public MakingScreen(int width, int height, ScreenSwitcher switcher) {
         super(width, height, switcher);
         initGame();
     }
 
-    // 初期化
+    /**
+     * ゲームの初期化を行います。
+     */
     private void initGame() {
         // width/height は親クラスのフィールドを使用
         map = switcher.getTileMap();

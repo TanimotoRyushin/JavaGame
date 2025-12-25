@@ -5,8 +5,11 @@ import javafx.scene.text.FontWeight;
 import javafx.scene.input.KeyCode;
 import java.util.ArrayList;
 
+/**
+ * ゲームプレイ画面クラス。
+ */
 class GameScreen extends Screen {
-    /* ゲームの状態管理 */
+    /** ゲームの状態管理 */
     private boolean isGameOver = false;
     private boolean isGameClear = false;
     private double timeLeft;
@@ -14,19 +17,28 @@ class GameScreen extends Screen {
     private static final int scorePerItem = 100;
     private static final int scorePerEnemy = 500;
 
-    /* ゲーム内のオブジェクト */
+    /** ゲーム内のオブジェクト */
     private TileMap map;
     private Player player;
     private Goal goal;
     private ArrayList<Enemy> enemies;
     private ArrayList<Item> items;
 
+    /**
+     * ゲーム画面を生成します。
+     * 
+     * @param width    画面幅
+     * @param height   画面高さ
+     * @param switcher 画面切り替え用インターフェース
+     */
     public GameScreen(int width, int height, ScreenSwitcher switcher) {
         super(width, height, switcher);
         initGame();
     }
 
-    // 初期化
+    /**
+     * ゲームの初期化を行います。
+     */
     private void initGame() {
         // width/height は親クラスのフィールドを使用
         if (map == null) {
@@ -145,7 +157,9 @@ class GameScreen extends Screen {
         }
     }
 
-    /* 内部ロジック */
+    /**
+     * 衝突判定などの内部ロジックを実行します。
+     */
     private void checkCollisions() {
         /* ゴール判定 */
         if (isColliding(player.getX(), player.getY(), Player.getSize(), Player.getSize(),
@@ -187,13 +201,22 @@ class GameScreen extends Screen {
         }
     }
 
+    /**
+     * 矩形同士の衝突判定を行います。
+     */
     private boolean isColliding(double x1, double y1, double w1, double h1,
             double x2, double y2, double w2, double h2) {
         return x1 < x2 + w2 && x1 + w1 > x2 &&
                 y1 < y2 + h2 && y1 + h1 > y2;
     }
 
-    /* メッセージ描画 */
+    /**
+     * メッセージを描画します。
+     * 
+     * @param gc    GraphicsContext
+     * @param text  表示するテキスト
+     * @param color テキストの色
+     */
     private void drawMessage(GraphicsContext gc, String text, Color color) {
         gc.setFill(color);
         gc.setFont(Font.font("Arial", FontWeight.BOLD, 48));

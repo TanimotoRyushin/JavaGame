@@ -1,8 +1,16 @@
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import java.util.ArrayList;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 
+/**
+ * プレイヤーキャラクターを表すクラス。
+ */
 public class Player {
+    Image image = new Image("img/image.png");
+    ImageView imview = new ImageView(image);
+
     private double x, y;
     private double vx = 0;
     private double vy = 0;
@@ -13,11 +21,23 @@ public class Player {
     private static final double JUMP = -13;
     private static final int SIZE = 25;
 
+    /**
+     * プレイヤーを生成します。
+     * 
+     * @param x 初期X座標
+     * @param y 初期Y座標
+     */
     public Player(double x, double y) {
         this.x = x;
         this.y = y;
     }
 
+    /**
+     * プレイヤーの状態を更新します。
+     * 
+     * @param map   タイルマップ
+     * @param items アイテムリスト
+     */
     public void update(TileMap map, ArrayList<Item> items) {
         vy += GRAVITY;
         x += vx;
@@ -56,10 +76,14 @@ public class Player {
         }
     }
 
+    /**
+     * プレイヤーを描画します。
+     * 
+     * @param gc      GraphicsContext
+     * @param cameraX カメラのX座標
+     */
     public void render(GraphicsContext gc, double cameraX) {
-        gc.setFill(Color.BLUE);
-        gc.fillRect(x - cameraX, y, SIZE, SIZE);
-        System.out.println(cameraX);
+        gc.drawImage(image, x - cameraX, y, SIZE, SIZE);
     }
 
     public double getX() {
@@ -74,18 +98,30 @@ public class Player {
         return SIZE;
     }
 
+    /**
+     * 左に移動します。
+     */
     public void moveLeft() {
         vx = -SPEED;
     }
 
+    /**
+     * 右に移動します。
+     */
     public void moveRight() {
         vx = SPEED;
     }
 
+    /**
+     * 移動を停止します。
+     */
     public void stop() {
         vx = 0;
     }
 
+    /**
+     * ジャンプします。
+     */
     public void jump() {
         if (onGround) {
             vy = JUMP;
@@ -97,6 +133,9 @@ public class Player {
         return vy;
     }
 
+    /**
+     * 敵を踏んだ時に跳ね返ります。
+     */
     public void bounce() {
         vy = -5.0; // 敵を踏んだ時の跳ね返り
         onGround = false;

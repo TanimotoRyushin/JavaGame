@@ -1,7 +1,10 @@
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
 
-// 共通の画面基底クラス
+/**
+ * 共通の画面基底クラス。
+ * 全ての画面クラスはこのクラスを継承します。
+ */
 abstract class Screen {
     protected int width, height;
     protected ScreenSwitcher switcher;
