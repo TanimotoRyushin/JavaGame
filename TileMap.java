@@ -85,6 +85,15 @@ public class TileMap {
     }
 
     /**
+     * 現在のマップの状態を初期状態として保存します。
+     */
+    public void updateInitMap() {
+        for (int i = 0; i < rows; i++) {
+            initMap[i] = map[i].clone();
+        }
+    }
+
+    /**
      * コースを描画します。
      * 
      * @param gc      GraphicsContext
@@ -215,5 +224,12 @@ public class TileMap {
         if (col >= 0 && col < cols && row >= 0 && row < rows) {
             map[row][col] = tileType;
         }
+    }
+
+    public int getTile(int col, int row) {
+        if (col >= 0 && col < cols && row >= 0 && row < rows) {
+            return map[row][col];
+        }
+        return Tile.EMPTY;
     }
 }

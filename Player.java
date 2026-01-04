@@ -2,14 +2,12 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import java.util.ArrayList;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 
 /**
  * プレイヤーキャラクターを表すクラス。
  */
 public class Player {
     Image image = new Image("img/image.png");
-    ImageView imview = new ImageView(image);
 
     private double x, y;
     private double vx = 0;
@@ -139,5 +137,16 @@ public class Player {
     public void bounce() {
         vy = -5.0; // 敵を踏んだ時の跳ね返り
         onGround = false;
+    }
+
+    /**
+     * プレイヤーの位置を設定します。
+     * 
+     * @param x X座標
+     * @param y Y座標
+     */
+    public void setPosition(double x, double y) {
+        this.x = x;
+        this.y = y;
     }
 }

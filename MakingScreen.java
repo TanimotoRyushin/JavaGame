@@ -57,7 +57,7 @@ class MakingScreen extends Screen {
 
         // ガイド
         gc.setFill(Color.BLACK);
-        gc.fillText("Click: Place Ground, Arrows: Scroll, ESC: Back", 10, 20);
+        gc.fillText("Click: Place Ground, Arrows: Scroll, ENTER: Start Game", 10, 20);
     }
 
     @Override
@@ -66,6 +66,11 @@ class MakingScreen extends Screen {
             cameraX += 35;
         if (code == KeyCode.LEFT)
             cameraX -= 35;
+        if (code == KeyCode.ENTER) {
+            // 編集したマップを初期状態として保存
+            map.updateInitMap();
+            switcher.changeScreen(new GameScreen(width, height, switcher));
+        }
         if (code == KeyCode.ESCAPE) {
             switcher.changeScreen(new MenuScreen(width, height, switcher));
         }
@@ -81,6 +86,22 @@ class MakingScreen extends Screen {
         double worldY = y;
         int col = (int) (worldX / map.getTileSize());
         int row = (int) (worldY / map.getTileSize());
-        map.setTile(col, row, Tile.GROUND);
+        boolean changed = false;
+        if (map.getTile(col, row) == Tile.EMPTY) {
+            map.setTile(col, row, Tile.GROUND);
+            changed = true;
+        } else if (map.getTile(col, row) == Tile.GROUND) {
+            map.setTile(col, row, Tile.EMPTY);
+            changed = true;
+        }
+
+        if (changed) {
+            // ゴールとの距離を計算 (ピクセル単位)
+            double dist = Math.sqrt(Math.pow(worldX - goal.getX(), 2) + Math.pow(worldY - goal.getY(), 2));
+            // 距離が近いほどペナルティを大きくする (例: 距離0で200点減算、離れると減少)
+            int penalty = (int) (20000 / (dist + 100));
+            switcher.getScoreManager().setInitialScore(-penalty);
+            switcher.getScoreManager().addScore(-penalty);
+        }
     }
 }

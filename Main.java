@@ -61,7 +61,7 @@ public class Main extends Application implements ScreenSwitcher {
                     currentScreen.render(gc);
 
                     // スコア表示 (ゲーム画面の場合のみ)
-                    if (currentScreen instanceof GameScreen) {
+                    if (currentScreen instanceof GameScreen || currentScreen instanceof MakingScreen) {
                         scoreManager.render(gc);
                     }
                 }

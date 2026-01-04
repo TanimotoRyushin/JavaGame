@@ -47,10 +47,8 @@ class MenuScreen extends Screen {
     public void handleKeyPressed(KeyCode code) {
         switch (code) {
             case ENTER:
-                switcher.changeScreen(new GameScreen(width, height, switcher));
-                break;
-            case S:
                 switcher.changeScreen(new MakingScreen(width, height, switcher));
+                break;
             default:
                 break;
         }

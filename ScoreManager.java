@@ -8,6 +8,7 @@ import javafx.scene.text.FontWeight;
  */
 public class ScoreManager {
     private int score = 0;
+    private int initialScore = 0;
 
     /**
      * スコアを加算します。
@@ -18,11 +19,15 @@ public class ScoreManager {
         score += points;
     }
 
+    public void setInitialScore(int points) {
+        initialScore += points;
+    }
+
     /**
      * スコアをリセットします。
      */
     public void reset() {
-        score = 0;
+        score = initialScore;
     }
 
     /**
