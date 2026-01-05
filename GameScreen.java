@@ -16,6 +16,8 @@ class GameScreen extends Screen {
     private static final double TIME_LIMIT = 200.0;
     private static final int scorePerItem = 100;
     private static final int scorePerEnemy = 500;
+    private static final int scorePerSecond = 10;
+    private static final int scorePenalty = 500;
 
     /** ゲーム内のオブジェクト */
     private TileMap map;
@@ -61,7 +63,7 @@ class GameScreen extends Screen {
             timeLeft -= 1.0 / 60.0;
             if (timeLeft <= 0) {
                 timeLeft = 0;
-                isGameOver = true;
+                gameOver();
             }
             player.update(map, items);
             for (Enemy enemy : enemies) {
@@ -107,8 +109,9 @@ class GameScreen extends Screen {
         /* ゲーム終了時/ゲームクリア時 */
         if (isGameOver) {
             drawMessage(gc, "GAME OVER", Color.RED);
-            drawSubMessage(gc, "Press ENTER to Retry", 40);
-            drawSubMessage(gc, "Press ESC to Menu", 70);
+            drawSubMessage(gc, "Press ENTER to Edit", 40);
+            drawSubMessage(gc, "Press SPACE to Retry", 70);
+            drawSubMessage(gc, "Press ESC to Menu", 100);
         } else if (isGameClear) {
             drawMessage(gc, "GOAL!!", Color.BLUE);
             drawSubMessage(gc, "Press ENTER to Retry", 40);
@@ -121,7 +124,16 @@ class GameScreen extends Screen {
         /* ゲーム終了時 */
         if (isGameOver || isGameClear) {
             if (code == KeyCode.ENTER) {
-                initGame(); /* ゲームをリセット */
+                if (isGameOver) {
+                    map.resetMap();
+                    switcher.changeScreen(new MakingScreen(width, height, switcher));
+                } else {
+                    initGame(); /* ゲームをリセット */
+                }
+            } else if (code == KeyCode.SPACE) {
+                if (isGameOver) {
+                    switcher.changeScreen(new GameScreen(width, height, switcher));
+                }
             } else if (code == KeyCode.ESCAPE) {
                 /* メニュー画面へ切り替え */
                 switcher.changeScreen(new MenuScreen(width, height, switcher));
@@ -165,6 +177,8 @@ class GameScreen extends Screen {
         if (isColliding(player.getX(), player.getY(), Player.getSize(), Player.getSize(),
                 goal.getX(), goal.getY(), Goal.SIZE, Goal.SIZE)) {
             isGameClear = true;
+            int timeBonus = (int) timeLeft * scorePerSecond;
+            switcher.getScoreManager().addScore(timeBonus);
         }
 
         /* 接地判定 */
@@ -178,7 +192,7 @@ class GameScreen extends Screen {
                     player.bounce();
                     switcher.getScoreManager().addScore(scorePerEnemy);
                 } else {
-                    isGameOver = true;
+                    gameOver();
                     break;
                 }
             }
@@ -197,7 +211,7 @@ class GameScreen extends Screen {
 
         /* 落下判定 */
         if (player.getY() > height) {
-            isGameOver = true;
+            gameOver();
         }
     }
 
@@ -227,5 +241,13 @@ class GameScreen extends Screen {
         gc.setFill(Color.BLACK);
         gc.setFont(Font.font("Arial", FontWeight.NORMAL, 20));
         gc.fillText(text, width / 2.0 - 5 * text.length(), height / 2.0 + yOffset);
+    }
+
+    private void gameOver() {
+        if (isGameOver)
+            return;
+        isGameOver = true;
+        switcher.getScoreManager().addScore(-scorePenalty);
+        switcher.getScoreManager().setInitialScore(-scorePenalty);
     }
 }
