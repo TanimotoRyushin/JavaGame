@@ -12,6 +12,7 @@ class GameScreen extends Screen {
     /** ゲームの状態管理 */
     private boolean isGameOver = false;
     private boolean isGameClear = false;
+    private double waitTimer = 0;
     private double timeLeft;
     private static final double TIME_LIMIT = 200.0;
     private static final int scorePerItem = 100;
@@ -54,12 +55,21 @@ class GameScreen extends Screen {
         isGameOver = false;
         isGameClear = false;
         timeLeft = TIME_LIMIT;
+        waitTimer = 0;
         switcher.getScoreManager().reset();
     }
 
     @Override
     public void update() {
-        if (!isGameOver && !isGameClear) {
+        if (isGameClear) {
+            waitTimer += 1.0 / 60.0;
+            if (waitTimer > 3.0) {
+                switcher.changeScreen(new MenuScreen(width, height, switcher));
+            }
+            return;
+        }
+
+        if (!isGameOver) {
             timeLeft -= 1.0 / 60.0;
             if (timeLeft <= 0) {
                 timeLeft = 0;
@@ -114,22 +124,19 @@ class GameScreen extends Screen {
             drawSubMessage(gc, "Press ESC to Menu", 100);
         } else if (isGameClear) {
             drawMessage(gc, "GOAL!!", Color.BLUE);
-            drawSubMessage(gc, "Press ENTER to Retry", 40);
-            drawSubMessage(gc, "Press ESC to Menu", 70);
         }
     }
 
     @Override
     public void handleKeyPressed(KeyCode code) {
+        if (isGameClear)
+            return;
+
         /* ゲーム終了時 */
-        if (isGameOver || isGameClear) {
+        if (isGameOver) {
             if (code == KeyCode.ENTER) {
-                if (isGameOver) {
-                    map.resetMap();
-                    switcher.changeScreen(new MakingScreen(width, height, switcher));
-                } else {
-                    initGame(); /* ゲームをリセット */
-                }
+                map.resetMap();
+                switcher.changeScreen(new MakingScreen(width, height, switcher));
             } else if (code == KeyCode.SPACE) {
                 if (isGameOver) {
                     switcher.changeScreen(new GameScreen(width, height, switcher));
@@ -176,9 +183,13 @@ class GameScreen extends Screen {
         /* ゴール判定 */
         if (isColliding(player.getX(), player.getY(), Player.getSize(), Player.getSize(),
                 goal.getX(), goal.getY(), Goal.SIZE, Goal.SIZE)) {
-            isGameClear = true;
             int timeBonus = (int) timeLeft * scorePerSecond;
             switcher.getScoreManager().addScore(timeBonus);
+            if (switcher.getScoreManager().getScore() > 0) {
+                isGameClear = true;
+            } else {
+                isGameOver = true;
+            }
         }
 
         /* 接地判定 */
