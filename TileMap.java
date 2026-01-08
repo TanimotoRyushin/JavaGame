@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+import javafx.scene.image.Image;
 
 /**
  * ゲームのマップ情報を管理するクラス。
@@ -11,6 +12,7 @@ public class TileMap {
     private int[][] map;
     private int[][] initMap;
     private static double tileSize;
+    private Image tileImage;
 
     private ArrayList<Enemy> enemies = new ArrayList<>();
     private ArrayList<Item> items = new ArrayList<>();
@@ -27,6 +29,7 @@ public class TileMap {
         rows = mapStr.length;
         cols = mapStr[0].length();
         tileSize = 30;
+        tileImage = new Image("img/tile.png");
         map = new int[rows][cols];
 
         for (int r = 0; r < rows; r++) {
@@ -110,8 +113,7 @@ public class TileMap {
 
                 switch (t) {
                     case Tile.GROUND:
-                        gc.setFill(Color.BROWN);
-                        gc.fillRect(drawX, r * tileSize, tileSize, tileSize);
+                        gc.drawImage(tileImage, drawX, r * tileSize, tileSize, tileSize);
                         break;
                     case Tile.BLOCK:
                         gc.setFill(Color.GOLD);

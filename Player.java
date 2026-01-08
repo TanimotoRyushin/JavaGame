@@ -7,7 +7,10 @@ import javafx.scene.image.Image;
  * プレイヤーキャラクターを表すクラス。
  */
 public class Player {
-    Image image = new Image("img/image.png");
+    private Image[] runImages;
+    private int animIndex = 0;
+    private double animTimer = 0;
+    private boolean isFacingRight = true;
 
     private double x, y;
     private double vx = 0;
@@ -28,6 +31,10 @@ public class Player {
     public Player(double x, double y) {
         this.x = x;
         this.y = y;
+        runImages = new Image[3];
+        runImages[0] = new Image("img/run1.png");
+        runImages[1] = new Image("img/run2.png");
+        runImages[2] = new Image("img/run3.png");
     }
 
     /**
@@ -72,6 +79,18 @@ public class Player {
                 onGround = false;
             }
         }
+
+        // アニメーション更新
+        if (Math.abs(vx) > 0) {
+            animTimer += 1.0 / 60.0;
+            if (animTimer > 0.1) {
+                animTimer = 0;
+                animIndex = (animIndex + 1) % runImages.length;
+            }
+            isFacingRight = vx > 0;
+        } else {
+            animIndex = 0;
+        }
     }
 
     /**
@@ -81,7 +100,11 @@ public class Player {
      * @param cameraX カメラのX座標
      */
     public void render(GraphicsContext gc, double cameraX) {
-        gc.drawImage(image, x - cameraX, y, SIZE, SIZE);
+        if (isFacingRight) {
+            gc.drawImage(runImages[animIndex], x - cameraX, y, SIZE, SIZE);
+        } else {
+            gc.drawImage(runImages[animIndex], x - cameraX + SIZE, y, -SIZE, SIZE);
+        }
     }
 
     public double getX() {

@@ -1,14 +1,18 @@
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+import javafx.scene.image.Image;
 
 /**
  * 敵キャラクターを表すクラス。
  */
 public class Enemy {
+    private Image[] runImages;
+    private int animIndex = 0;
+    private double animTimer = 0;
     private double x, y;
     private double vx = 1.5;
     private double vy = 0;
-    private static final int SIZE = 30;
+    private static final int SIZE = 22;
     private static final double GRAVITY = 2;
 
     /**
@@ -20,6 +24,10 @@ public class Enemy {
     public Enemy(double x, double y) {
         this.x = x;
         this.y = y;
+        runImages = new Image[3];
+        runImages[0] = new Image("img/enemy_run1.png");
+        runImages[1] = new Image("img/enemy_run2.png");
+        runImages[2] = new Image("img/enemy_run3.png");
     }
 
     /**
@@ -58,6 +66,13 @@ public class Enemy {
             vy = GRAVITY;
             x -= vx;
         }
+
+        // アニメーション更新
+        animTimer += 1.0 / 60.0;
+        if (animTimer > 0.1) {
+            animTimer = 0;
+            animIndex = (animIndex + 1) % runImages.length;
+        }
     }
 
     /**
@@ -67,8 +82,12 @@ public class Enemy {
      * @param cameraX カメラのX座標
      */
     public void render(GraphicsContext gc, double cameraX) {
-        gc.setFill(Color.RED);
-        gc.fillOval(x - cameraX, y, SIZE, SIZE);
+        // vx > 0 (右向き) のときはそのまま、vx < 0 (左向き) のときは反転して描画
+        if (vx > 0) {
+            gc.drawImage(runImages[animIndex], x - cameraX, y, SIZE, SIZE);
+        } else {
+            gc.drawImage(runImages[animIndex], x - cameraX + SIZE, y, -SIZE, SIZE);
+        }
     }
 
     public double getX() {

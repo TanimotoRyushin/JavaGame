@@ -2,6 +2,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import java.util.ArrayList;
 
@@ -103,7 +104,9 @@ class GameScreen extends Screen {
         /* 各オブジェクトの描画 */
         map.render(gc, scrollX);
         goal.render(gc, scrollX);
+
         player.render(gc, scrollX);
+
         for (Enemy enemy : enemies) {
             enemy.render(gc, scrollX);
         }

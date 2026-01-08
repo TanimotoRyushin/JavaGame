@@ -1,5 +1,5 @@
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.paint.Color;
+import javafx.scene.image.Image;
 
 /**
  * ゲーム内のアイテムを表すクラス。
@@ -10,6 +10,7 @@ public class Item {
     private double vy = 0;
     private static final int SIZE = 30;
     private static final double GRAVITY = 2;
+    private Image image;
 
     /**
      * アイテムを生成します。
@@ -20,6 +21,7 @@ public class Item {
     public Item(double x, double y) {
         this.x = x;
         this.y = y;
+        image = new Image("img/item.png");
     }
 
     /**
@@ -56,8 +58,7 @@ public class Item {
      * @param cameraX カメラのX座標
      */
     public void render(GraphicsContext gc, double cameraX) {
-        gc.setFill(Color.ORANGE);
-        gc.fillRect(x - cameraX, y, SIZE, SIZE);
+        gc.drawImage(image, x - cameraX, y, SIZE, SIZE);
     }
 
     public double getX() {
