@@ -1,13 +1,17 @@
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+import javafx.scene.image.Image;
 
 /**
  * ゴールオブジェクトを表すクラス。
  */
 public class Goal {
     private double x, y;
+    private Image[] images;
+    private int animIndex = 0;
+    private double animTimer = 0;
     /** ゴールのサイズ */
-    public static final double SIZE = 22;
+    public static final double SIZE = 30;
 
     /**
      * ゴールを生成します。
@@ -18,6 +22,10 @@ public class Goal {
     Goal(double x, double y) {
         this.x = x;
         this.y = y;
+        images = new Image[3];
+        images[0] = new Image("img/goal1.png");
+        images[1] = new Image("img/goal2.png");
+        images[2] = new Image("img/goal3.png");
     }
 
     /**
@@ -27,8 +35,13 @@ public class Goal {
      * @param cameraX カメラのX座標
      */
     public void render(GraphicsContext gc, double cameraX) {
-        gc.setFill(Color.GREEN);
-        gc.fillRect(x - cameraX, y, SIZE, SIZE);
+        // アニメーション更新
+        animTimer += 1.0 / 60.0;
+        if (animTimer > 0.1) {
+            animTimer = 0;
+            animIndex = (animIndex + 1) % images.length;
+        }
+        gc.drawImage(images[animIndex], x - cameraX, y, SIZE, SIZE);
     }
 
     public double getX() {
