@@ -41,6 +41,10 @@ class MenuScreen extends Screen {
         gc.setFont(Font.font("Arial", FontWeight.NORMAL, 20));
         String msg = "Press ENTER to Start";
         gc.fillText(msg, width / 2.0 - 5 * msg.length(), height / 2.0);
+
+        // ヘルプメッセージ
+        String helpMsg = "Press H for Help";
+        gc.fillText(helpMsg, width / 2.0 - 5 * helpMsg.length(), height / 2.0 + 40);
     }
 
     @Override
@@ -48,6 +52,9 @@ class MenuScreen extends Screen {
         switch (code) {
             case ENTER:
                 switcher.changeScreen(new MakingScreen(width, height, switcher));
+                break;
+            case H:
+                switcher.changeScreen(new InstructionScreen(width, height, switcher));
                 break;
             default:
                 break;

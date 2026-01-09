@@ -16,7 +16,7 @@ public class Main extends Application implements ScreenSwitcher {
 
     private Screen currentScreen;
     private GraphicsContext gc;
-    private String[] map_str = mapMaker(40, 20, 50, 10, 3);
+    private String[] map_str = mapMaker(40, 20, 20, 10, 3);
 
     private TileMap map = new TileMap(map_str);
     private ScoreManager scoreManager = new ScoreManager();

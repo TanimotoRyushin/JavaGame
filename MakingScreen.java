@@ -55,6 +55,11 @@ class MakingScreen extends Screen {
             map.render(gc, cameraX);
         }
 
+        // ゴール描画
+        if (goal != null) {
+            goal.render(gc, cameraX);
+        }
+
         // ガイド
         gc.setFill(Color.BLACK);
         gc.fillText("Click: Place Ground, Arrows: Scroll, ENTER: Start Game", 10, 20);
