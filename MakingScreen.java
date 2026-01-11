@@ -16,11 +16,7 @@ class MakingScreen extends Screen {
     private double cameraX = 0;
 
     /**
-     * マップ作成画面を生成します。
-     * 
-     * @param width    画面幅
-     * @param height   画面高さ
-     * @param switcher 画面切り替え用インターフェース
+     * マップ作成画面を生成
      */
     public MakingScreen(int width, int height, ScreenSwitcher switcher) {
         super(width, height, switcher);
@@ -28,7 +24,7 @@ class MakingScreen extends Screen {
     }
 
     /**
-     * ゲームの初期化を行います。
+     * ゲームの初期化を行う
      */
     private void initGame() {
         // width/height は親クラスのフィールドを使用

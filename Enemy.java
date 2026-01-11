@@ -16,10 +16,7 @@ public class Enemy {
     private static final double GRAVITY = 2;
 
     /**
-     * 敵キャラクターを生成します。
-     * 
-     * @param x 初期X座標
-     * @param y 初期Y座標
+     * 敵キャラクターを生成
      */
     public Enemy(double x, double y) {
         this.x = x;
@@ -32,15 +29,13 @@ public class Enemy {
 
     /**
      * 敵の状態を更新します。
-     * 
-     * @param map タイルマップ
      */
     public void update(TileMap map) {
         // 横移動
         x += vx;
         boolean hitWall = map.isWall(x, y) || map.isWall(x + SIZE, y);
 
-        // 崖判定: 接地していて、進行方向の足元に地面がない場合は引き返す
+        // 崖判定
         boolean isCliff = false;
         if (vy == 0) {
             double checkX = (vx > 0) ? x + SIZE : x;
@@ -76,10 +71,7 @@ public class Enemy {
     }
 
     /**
-     * 敵を描画します。
-     * 
-     * @param gc      GraphicsContext
-     * @param cameraX カメラのX座標
+     * 敵を描画
      */
     public void render(GraphicsContext gc, double cameraX) {
         // vx > 0 (右向き) のときはそのまま、vx < 0 (左向き) のときは反転して描画

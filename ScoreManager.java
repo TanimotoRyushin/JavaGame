@@ -11,9 +11,7 @@ public class ScoreManager {
     private int initialScore = 0;
 
     /**
-     * スコアを加算します。
-     * 
-     * @param points 加算するポイント
+     * スコアを加算
      */
     public void addScore(int points) {
         score += points;
@@ -24,25 +22,21 @@ public class ScoreManager {
     }
 
     /**
-     * スコアをリセットします。
+     * スコアをリセット
      */
     public void reset() {
         score = initialScore;
     }
 
     /**
-     * 現在のスコアを取得します。
-     * 
-     * @return スコア
+     * 現在のスコアを取得
      */
     public int getScore() {
         return score;
     }
 
     /**
-     * スコアを画面に描画します。
-     * 
-     * @param gc GraphicsContext
+     * スコアを画面に描画
      */
     public void render(GraphicsContext gc) {
         gc.setFill(Color.WHITE);

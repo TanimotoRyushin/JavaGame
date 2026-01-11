@@ -29,11 +29,7 @@ class GameScreen extends Screen {
     private ArrayList<Item> items;
 
     /**
-     * ゲーム画面を生成します。
-     * 
-     * @param width    画面幅
-     * @param height   画面高さ
-     * @param switcher 画面切り替え用インターフェース
+     * ゲーム画面を生成
      */
     public GameScreen(int width, int height, ScreenSwitcher switcher) {
         super(width, height, switcher);
@@ -41,7 +37,7 @@ class GameScreen extends Screen {
     }
 
     /**
-     * ゲームの初期化を行います。
+     * ゲームの初期化
      */
     private void initGame() {
         // width/height は親クラスのフィールドを使用
@@ -180,7 +176,7 @@ class GameScreen extends Screen {
     }
 
     /**
-     * 衝突判定などの内部ロジックを実行します。
+     * 衝突判定などの内部ロジックを実行
      */
     private void checkCollisions() {
         /* ゴール判定 */
@@ -230,7 +226,7 @@ class GameScreen extends Screen {
     }
 
     /**
-     * 矩形同士の衝突判定を行います。
+     * 矩形同士の衝突判定
      */
     private boolean isColliding(double x1, double y1, double w1, double h1,
             double x2, double y2, double w2, double h2) {
@@ -239,11 +235,7 @@ class GameScreen extends Screen {
     }
 
     /**
-     * メッセージを描画します。
-     * 
-     * @param gc    GraphicsContext
-     * @param text  表示するテキスト
-     * @param color テキストの色
+     * メッセージを描画
      */
     private void drawMessage(GraphicsContext gc, String text, Color color) {
         gc.setFill(color);

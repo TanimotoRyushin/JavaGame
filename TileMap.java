@@ -21,9 +21,7 @@ public class TileMap {
     private double goalX, goalY;
 
     /**
-     * 文字列配列からマップを生成します。
-     * 
-     * @param mapStr マップを表す文字列配列
+     * 文字列配列からマップを生成
      */
     public TileMap(String[] mapStr) {
         rows = mapStr.length;
@@ -70,7 +68,7 @@ public class TileMap {
     }
 
     /**
-     * マップの状態を初期状態にリセットします。
+     * マップの状態を初期状態にリセット
      */
     public void resetMap() {
         for (int i = 0; i < rows; i++) {
@@ -88,7 +86,7 @@ public class TileMap {
     }
 
     /**
-     * 現在のマップの状態を初期状態として保存します。
+     * 現在のマップの状態を初期状態として保存
      */
     public void updateInitMap() {
         for (int i = 0; i < rows; i++) {
@@ -97,10 +95,7 @@ public class TileMap {
     }
 
     /**
-     * コースを描画します。
-     * 
-     * @param gc      GraphicsContext
-     * @param cameraX カメラのX座標
+     * コースを描画
      */
     public void render(GraphicsContext gc, double cameraX) {
         for (int r = 0; r < rows; r++) {
@@ -131,11 +126,7 @@ public class TileMap {
     }
 
     /**
-     * 指定された座標が地面かどうかを判定します。
-     * 
-     * @param x X座標
-     * @param y Y座標
-     * @return 地面であればtrue
+     * 指定された座標が地面かどうかを判定
      */
     public boolean isGround(double x, double y) {
         int tx = (int) (x / tileSize);
@@ -147,11 +138,7 @@ public class TileMap {
     }
 
     /**
-     * 指定された座標が壁（通行不可）かどうかを判定します。
-     * 
-     * @param x X座標
-     * @param y Y座標
-     * @return 壁であればtrue
+     * 指定された座標が壁（通行不可）かどうかを判定
      */
     public boolean isWall(double x, double y) {
         int tx = (int) (x / tileSize);
@@ -170,11 +157,7 @@ public class TileMap {
     }
 
     /**
-     * ブロックを叩いた時の処理を行います。
-     * 
-     * @param x         X座標
-     * @param y         Y座標
-     * @param gameItems ゲーム内のアイテムリスト
+     * ブロックを叩いた時の処理を行う
      */
     public void hitBlock(double x, double y, ArrayList<Item> gameItems) {
         int tx = (int) (x / tileSize);

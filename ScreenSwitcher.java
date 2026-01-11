@@ -4,23 +4,17 @@
 public interface ScreenSwitcher {
 
     /**
-     * 画面を切り替えます。
-     * 
-     * @param newScreen 新しい画面
+     * 画面を切り替えるメソッド。
      */
     void changeScreen(Screen newScreen);
 
     /**
-     * タイルマップを取得します。
-     * 
-     * @return タイルマップ
+     * タイルマップを取得
      */
     TileMap getTileMap();
 
     /**
-     * スコアマネージャーを取得します。
-     * 
-     * @return スコアマネージャー
+     * スコアマネージャーを取得
      */
     ScoreManager getScoreManager();
 

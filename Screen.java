@@ -3,7 +3,7 @@ import javafx.scene.input.KeyCode;
 
 /**
  * 共通の画面基底クラス。
- * 全ての画面クラスはこのクラスを継承します。
+ * 全ての画面クラスはこのクラスを継承する。
  */
 abstract class Screen {
     protected int width, height;

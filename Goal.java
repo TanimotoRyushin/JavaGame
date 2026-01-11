@@ -13,10 +13,7 @@ public class Goal {
     public static final double SIZE = 30;
 
     /**
-     * ゴールを生成します。
-     * 
-     * @param x X座標
-     * @param y Y座標
+     * ゴールを生成
      */
     Goal(double x, double y) {
         this.x = x;
@@ -28,10 +25,7 @@ public class Goal {
     }
 
     /**
-     * ゴールを描画します。
-     * 
-     * @param gc      GraphicsContext
-     * @param cameraX カメラのX座標
+     * ゴールを描画
      */
     public void render(GraphicsContext gc, double cameraX) {
         // アニメーション更新

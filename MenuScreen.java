@@ -10,11 +10,7 @@ import javafx.scene.input.KeyCode;
 class MenuScreen extends Screen {
 
     /**
-     * メニュー画面を生成します。
-     * 
-     * @param width    画面幅
-     * @param height   画面高さ
-     * @param switcher 画面切り替え用インターフェース
+     * メニュー画面を生成
      */
     public MenuScreen(int width, int height, ScreenSwitcher switcher) {
         super(width, height, switcher);
@@ -22,7 +18,6 @@ class MenuScreen extends Screen {
 
     @Override
     public void update() {
-        // メニュー画面でのアニメーションなどがあればここに記述
     }
 
     @Override
@@ -43,7 +38,7 @@ class MenuScreen extends Screen {
         gc.fillText(msg, width / 2.0 - 5 * msg.length(), height / 2.0);
 
         // ヘルプメッセージ
-        String helpMsg = "Press H for Help";
+        String helpMsg = "Press H for Introduction";
         gc.fillText(helpMsg, width / 2.0 - 5 * helpMsg.length(), height / 2.0 + 40);
     }
 
@@ -63,6 +58,5 @@ class MenuScreen extends Screen {
 
     @Override
     public void handleKeyReleased(KeyCode code) {
-        // 必要なら実装
     }
 }

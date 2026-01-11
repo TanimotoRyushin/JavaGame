@@ -23,10 +23,7 @@ public class Player {
     private static final int SIZE = 25;
 
     /**
-     * プレイヤーを生成します。
-     * 
-     * @param x 初期X座標
-     * @param y 初期Y座標
+     * プレイヤーを生成
      */
     public Player(double x, double y) {
         this.x = x;
@@ -38,10 +35,7 @@ public class Player {
     }
 
     /**
-     * プレイヤーの状態を更新します。
-     * 
-     * @param map   タイルマップ
-     * @param items アイテムリスト
+     * プレイヤーの状態を更新
      */
     public void update(TileMap map, ArrayList<Item> items) {
         vy += GRAVITY;
@@ -94,10 +88,7 @@ public class Player {
     }
 
     /**
-     * プレイヤーを描画します。
-     * 
-     * @param gc      GraphicsContext
-     * @param cameraX カメラのX座標
+     * プレイヤーを描画
      */
     public void render(GraphicsContext gc, double cameraX) {
         if (isFacingRight) {
@@ -120,28 +111,28 @@ public class Player {
     }
 
     /**
-     * 左に移動します。
+     * 左に移動
      */
     public void moveLeft() {
         vx = -SPEED;
     }
 
     /**
-     * 右に移動します。
+     * 右に移動
      */
     public void moveRight() {
         vx = SPEED;
     }
 
     /**
-     * 移動を停止します。
+     * 移動を停止
      */
     public void stop() {
         vx = 0;
     }
 
     /**
-     * ジャンプします。
+     * ジャンプ
      */
     public void jump() {
         if (onGround) {
@@ -155,7 +146,7 @@ public class Player {
     }
 
     /**
-     * 敵を踏んだ時に跳ね返ります。
+     * 敵を踏んだ時に跳ね返る
      */
     public void bounce() {
         vy = -5.0; // 敵を踏んだ時の跳ね返り
@@ -163,10 +154,7 @@ public class Player {
     }
 
     /**
-     * プレイヤーの位置を設定します。
-     * 
-     * @param x X座標
-     * @param y Y座標
+     * プレイヤーの位置を設定
      */
     public void setPosition(double x, double y) {
         this.x = x;

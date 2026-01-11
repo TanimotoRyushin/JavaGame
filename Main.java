@@ -8,7 +8,7 @@ import javafx.scene.paint.Color;
 import javafx.animation.AnimationTimer;
 
 /**
- * ゲームのメインクラス。アプリケーションのエントリーポイントです。
+ * ゲームのメインクラス。
  */
 public class Main extends Application implements ScreenSwitcher {
     private static final int SCENE_WIDTH = 800;
@@ -32,7 +32,7 @@ public class Main extends Application implements ScreenSwitcher {
         // 最初の画面をセット
         changeScreen(new MenuScreen(SCENE_WIDTH, SCENE_HEIGHT, this));
 
-        // 入力イベントを現在の画面に委譲
+        // 入力イベント
         scene.setOnKeyPressed(e -> {
             if (currentScreen != null)
                 currentScreen.handleKeyPressed(e.getCode());
@@ -60,7 +60,7 @@ public class Main extends Application implements ScreenSwitcher {
                     // 3. 描画更新
                     currentScreen.render(gc);
 
-                    // スコア表示 (ゲーム画面の場合のみ)
+                    // スコア表示
                     if (currentScreen instanceof GameScreen || currentScreen instanceof MakingScreen) {
                         scoreManager.render(gc);
                     }
@@ -91,14 +91,7 @@ public class Main extends Application implements ScreenSwitcher {
     }
 
     /**
-     * ランダムなマップを生成します。
-     * 
-     * @param width        マップの幅（タイル数）
-     * @param height       マップの高さ（タイル数）
-     * @param numOfBlocks  ブロックの数
-     * @param numOfEnemies 敵の数
-     * @param numOfItems   アイテムの数
-     * @return マップを表す文字列配列
+     * ランダムなマップを生成
      */
     private String[] mapMaker(int width, int height, int numOfBlocks, int numOfEnemies, int numOfItems) {
         char[][] grid = new char[height][width];

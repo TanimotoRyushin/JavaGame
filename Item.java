@@ -13,10 +13,7 @@ public class Item {
     private Image image;
 
     /**
-     * アイテムを生成します。
-     * 
-     * @param x 初期X座標
-     * @param y 初期Y座標
+     * アイテムを生成
      */
     public Item(double x, double y) {
         this.x = x;
@@ -25,9 +22,7 @@ public class Item {
     }
 
     /**
-     * アイテムの状態を更新します。
-     * 
-     * @param map タイルマップ
+     * アイテムの状態を更新
      */
     public void update(TileMap map) {
         // 横移動
@@ -52,10 +47,7 @@ public class Item {
     }
 
     /**
-     * アイテムを描画します。
-     * 
-     * @param gc      GraphicsContext
-     * @param cameraX カメラのX座標
+     * アイテムを描画
      */
     public void render(GraphicsContext gc, double cameraX) {
         gc.drawImage(image, x - cameraX, y, SIZE, SIZE);
