@@ -51,13 +51,13 @@ public class Main extends Application implements ScreenSwitcher {
             @Override
             public void handle(long now) {
                 if (currentScreen != null) {
-                    // 1. ロジック更新
+                    // ロジック更新
                     currentScreen.update();
 
-                    // 2. 画面クリア
+                    // 画面クリア
                     gc.clearRect(0, 0, SCENE_WIDTH, SCENE_HEIGHT);
 
-                    // 3. 描画更新
+                    // 描画更新
                     currentScreen.render(gc);
 
                     // スコア表示
@@ -102,7 +102,7 @@ public class Main extends Application implements ScreenSwitcher {
     private String[] mapMaker(int width, int height, int numOfBlocks, int numOfEnemies, int numOfItems) {
         char[][] grid = new char[height][width];
 
-        // 1. 全体を空白で初期化
+        // 全体を空白で初期化
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 if (x == 0)
@@ -112,16 +112,16 @@ public class Main extends Application implements ScreenSwitcher {
             }
         }
 
-        // 2. 地面を作成
+        // 地面を作成
         for (int x = 1; x < 4; x++) {
             grid[height - 1][x] = '#';
         }
 
-        // 3. プレイヤーとゴールの配置
+        // プレイヤーとゴールの配置
         grid[height - 2][1] = 'P';
         grid[2][width - 2] = 'G';
 
-        // 4. ブロックの配置
+        // ブロックの配置
         while (numOfBlocks > 0) {
             int x = (int) (Math.random() * (width - 2)) + 1;
             int y = (int) (Math.random() * (height - 3)) + 1;
@@ -131,7 +131,7 @@ public class Main extends Application implements ScreenSwitcher {
             }
         }
 
-        // 5. 敵の配置 (地面の上に配置)
+        // 敵の配置 (地面の上に配置)
         while (numOfEnemies > 0) {
             int x = (int) (Math.random() * (width - 2)) + 1;
             int y = (int) (Math.random() * (height - 3)) + 1;
@@ -141,7 +141,7 @@ public class Main extends Application implements ScreenSwitcher {
             }
         }
 
-        // 6. アイテムの配置 (空中に配置)
+        // アイテムの配置 (空中に配置)
         while (numOfItems > 0) {
             int x = (int) (Math.random() * (width - 2)) + 1;
             int y = (int) (Math.random() * (height - 4)) + 2;
