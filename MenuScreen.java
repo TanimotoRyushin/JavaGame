@@ -14,6 +14,7 @@ class MenuScreen extends Screen {
      */
     public MenuScreen(int width, int height, ScreenSwitcher switcher) {
         super(width, height, switcher);
+        switcher.generateNewMap();
     }
 
     @Override
@@ -29,7 +30,7 @@ class MenuScreen extends Screen {
         // タイトル文字
         gc.setFill(Color.BLACK);
         gc.setFont(Font.font("Arial", FontWeight.BOLD, 40));
-        String title = "Mario Scroll";
+        String title = "Go For The Goal!";
         gc.fillText(title, width / 2.0 - 10 * title.length(), height / 3.0);
 
         // ガイドメッセージ
@@ -40,6 +41,10 @@ class MenuScreen extends Screen {
         // ヘルプメッセージ
         String helpMsg = "Press H for Introduction";
         gc.fillText(helpMsg, width / 2.0 - 5 * helpMsg.length(), height / 2.0 + 40);
+
+        // 概要メッセージ
+        String overviewMsg = "Press O for Overview";
+        gc.fillText(overviewMsg, width / 2.0 - 5 * overviewMsg.length(), height / 2.0 + 80);
     }
 
     @Override
@@ -50,6 +55,9 @@ class MenuScreen extends Screen {
                 break;
             case H:
                 switcher.changeScreen(new InstructionScreen(width, height, switcher));
+                break;
+            case O:
+                switcher.changeScreen(new OverviewScreen(width, height, switcher));
                 break;
             default:
                 break;

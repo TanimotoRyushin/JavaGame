@@ -29,6 +29,14 @@ public class ScoreManager {
     }
 
     /**
+     * スコアと初期スコアを0にリセット
+     */
+    public void resetAll() {
+        score = 0;
+        initialScore = 0;
+    }
+
+    /**
      * 現在のスコアを取得
      */
     public int getScore() {

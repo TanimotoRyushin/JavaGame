@@ -18,4 +18,9 @@ public interface ScreenSwitcher {
      */
     ScoreManager getScoreManager();
 
+    /**
+     * 新しいマップを生成
+     */
+    void generateNewMap();
+
 }

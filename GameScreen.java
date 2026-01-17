@@ -61,6 +61,8 @@ class GameScreen extends Screen {
         if (isGameClear) {
             waitTimer += 1.0 / 60.0;
             if (waitTimer > 3.0) {
+                switcher.getScoreManager().resetAll();
+                map.resetMap();
                 switcher.changeScreen(new MenuScreen(width, height, switcher));
             }
             return;
@@ -142,6 +144,8 @@ class GameScreen extends Screen {
                 }
             } else if (code == KeyCode.ESCAPE) {
                 /* メニュー画面へ切り替え */
+                switcher.getScoreManager().resetAll();
+                map.resetMap();
                 switcher.changeScreen(new MenuScreen(width, height, switcher));
             }
             return;
@@ -151,15 +155,12 @@ class GameScreen extends Screen {
         switch (code) {
             case A:
                 player.moveLeft();
-                System.out.println("player index:" + (int) (player.getX() / map.getTileSize()));
-                System.out.println("player pixel:" + player.getX());
                 break;
             case D:
                 player.moveRight();
                 break;
             case SPACE:
                 player.jump();
-                System.out.println("Jumped!");
                 break;
             default:
                 break;
@@ -214,7 +215,6 @@ class GameScreen extends Screen {
             if (isColliding(player.getX(), player.getY(), Player.getSize(), Player.getSize(),
                     item.getX(), item.getY(), Item.getSize(), Item.getSize())) {
                 items.remove(i);
-                System.out.println("Item Get!");
                 switcher.getScoreManager().addScore(scorePerItem);
             }
         }

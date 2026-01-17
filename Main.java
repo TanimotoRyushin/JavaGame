@@ -90,6 +90,12 @@ public class Main extends Application implements ScreenSwitcher {
         return scoreManager;
     }
 
+    @Override
+    public void generateNewMap() {
+        map_str = mapMaker(40, 20, 20, 10, 3);
+        map = new TileMap(map_str);
+    }
+
     /**
      * ランダムなマップを生成
      */

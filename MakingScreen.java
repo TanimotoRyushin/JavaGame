@@ -73,6 +73,8 @@ class MakingScreen extends Screen {
             switcher.changeScreen(new GameScreen(width, height, switcher));
         }
         if (code == KeyCode.ESCAPE) {
+            map.resetMap();
+            switcher.getScoreManager().resetAll();
             switcher.changeScreen(new MenuScreen(width, height, switcher));
         }
     }
